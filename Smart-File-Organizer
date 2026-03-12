@@ -1,0 +1,36 @@
+import os
+import shutil
+
+# Folders to organize by type
+folder_mapping = {
+    "Texts": [".txt", ".docx", ".pdf"],
+    "Images": [".jpg", ".jpeg", ".png", ".gif"],
+    "Audio": [".mp3", ".wav"],
+    "Python": [".py"]
+}
+
+# Step 0: Show files BEFORE organizing
+print("=== BEFORE ORGANIZATION ===")
+files = [f for f in os.listdir() if os.path.isfile(f)]
+for file in files:
+    print(file)
+
+# Step 1: Create folders if they don't exist
+for folder in folder_mapping:
+    os.makedirs(folder, exist_ok=True)
+
+# Step 2: Move files to corresponding folders
+for file in files:
+    for folder, extensions in folder_mapping.items():
+        if any(file.endswith(ext) for ext in extensions):
+            shutil.move(file, os.path.join(folder, file))
+            break  # file moved, no need to check other folders
+
+# Step 3: Show files AFTER organizing
+print("\n=== AFTER ORGANIZATION ===")
+for folder in folder_mapping:
+    if os.path.exists(folder):
+        folder_files = os.listdir(folder)
+        print(f"{folder}/")
+        for f in folder_files:
+            print("  " + f)
